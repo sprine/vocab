@@ -34,6 +34,9 @@ struct ContentView: View {
                 } footer: {
                     Text("\(Lexicon.words.count.formatted()) words from WordNet, stored on this device.")
                 }
+                Section {
+                    Link("Privacy Policy", destination: URL(string: "https://anshuweb.com/vocab/privacy.html")!)
+                }
             }
             .navigationTitle("Vocab")
             .accessibilityIdentifier("root")
