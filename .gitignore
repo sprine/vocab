@@ -1,0 +1,26 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+DerivedData/
+build/
+dist/
+.build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+timeline.xctimeline
+playground.xcworkspace
+# generated
+BuildInfo.swift
+Signing.xcconfig
+*.xcresult
+# OS
+.DS_Store
+# secrets — never
+*.p8
+AuthKey_*
+Vocab.xcodeproj/

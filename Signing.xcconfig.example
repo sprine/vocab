@@ -1,0 +1,3 @@
+// Copy to Signing.xcconfig (gitignored). project.yml references it via
+// configFiles so the team id stays out of the repo and survives regeneration.
+DEVELOPMENT_TEAM = ABCDE12345
