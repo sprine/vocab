@@ -24,6 +24,12 @@ WORD = re.compile(r"[a-z]{5,13}")
 UNSUITABLE = re.compile(
     r"offensive|vulgar|obscen|slang|derogat|ethnic|sexual|genital|excrement|"
     r"informal|archaic|British|Scottish|e\.g\.|\bgenus\b|\bfamily\b|\(", re.I)
+# Found by reading the output: profanity, or an example too crude or grim for a Lock Screen
+# and an App Store age rating. The definitions give the pattern above nothing to match.
+EXCLUDED = set("""
+    bestially bloody crucify engorgement frightful goddam goddamn goddamned goose gouge
+    limply mainline perversely pinch seduce shitless undiluted
+""".split())
 
 
 def lines(text, width):
@@ -72,7 +78,7 @@ def main(directory):
         table = {offset: rest for offset, *rest in synsets(directory / f"data.{name}")}
         for word, offset in first_senses(directory / f"index.{name}"):
             kind, lemmas, definition, examples = table[offset]
-            if not WORD.fullmatch(word) or frequency[word] > MAX_TAG_COUNT:
+            if not WORD.fullmatch(word) or word in EXCLUDED or frequency[word] > MAX_TAG_COUNT:
                 continue
             if len(definition) < 8 or UNSUITABLE.search(definition):
                 continue

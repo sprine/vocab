@@ -11,8 +11,8 @@ scripts detect this project; only the facts below are specific to it.
 - Two targets: `Vocab` (the app) and `VocabWidget` (WidgetKit extension, `com.anshu.vocab.widget`).
   `Shared/` is compiled into both, and each bundles its own copy of `words.tsv`, so there is no App Group.
 - Widget options live in `WordWidgetIntent` (the system's Edit Widget sheet); the app has no settings.
-- `Shared/words.tsv` is generated: `Tools/build_wordlist.py <WordNet 3.1 dict dir> > Shared/words.tsv`
-  (source: https://wordnetcode.princeton.edu/wn3.1.dict.tar.gz). Change the filters there, never the file.
+- `Shared/words.tsv` is generated: `Tools/build_wordlist.py <WordNet 3.0 dict dir> > Shared/words.tsv`
+  (source: https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz). Change the filters there, never the file.
   Its line budget (three lines under the word) is what keeps text whole on the Lock Screen widget.
   The licence beside it, `Shared/WordNet-LICENSE.txt`, must ship with the data.
 - Launch-argument hooks: `-word <word>` and `-uiPreview widgets`, which draws every widget size
